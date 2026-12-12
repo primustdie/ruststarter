@@ -1,50 +1,104 @@
+use std::io::{self, Write};
+
 fn main() {
-  cetak_bintang(3);
-  println!("{}", luas_segitiga(10.0, 6.0));
+  println!("=== Kalkulator Function ===");
+
+  let nama: String = input_string("Siapa nama kamu? ");
+  let salam = buat_salam(nama);
+  println!("{salam}");
+
+  let angka_pertama: u32 = input_number("Masukkan Angka Pertama: ");
+  let angka_kedua: u32 = input_number("Masukkan Angka Kedua: ");
+
+  println!(
+    "\n{angka_pertama} + {angka_kedua} = {}",
+    tambah(angka_pertama as f64, angka_kedua as f64)
+  );
+  println!(
+    "{angka_pertama} - {angka_kedua} = {}",
+    kurang(angka_pertama as f64, angka_kedua as f64)
+  );
+  println!(
+    "{angka_pertama} x {angka_kedua} = {}",
+    kali(angka_pertama as f64, angka_kedua as f64)
+  );
+  println!(
+    "{angka_pertama} / {angka_kedua} = {}\n",
+    bagi(angka_pertama as f64, angka_kedua as f64)
+  );
+
+  println!("Persegi panjang {angka_pertama} x {angka_kedua}");
+  println!(
+    "{:<10}: {}",
+    "Luas",
+    luas_persegi_panjang(angka_pertama as f64, angka_kedua as f64)
+  );
+  println!(
+    "{:<10}: {}",
+    "Keliling",
+    keliling_persegi_panjang(angka_pertama as f64, angka_kedua as f64)
+  );
 }
 
-fn cetak_bintang(jumlah: u32) {
-  for _ in 1..=jumlah {
-    print!("*");
+fn tambah(a: f64, b: f64) -> f64 {
+  a + b
+}
+
+fn kurang(a: f64, b: f64) -> f64 {
+  a - b
+}
+
+fn kali(a: f64, b: f64) -> f64 {
+  a * b
+}
+
+fn bagi(a: f64, b: f64) -> f64 {
+  a / b
+}
+
+fn luas_persegi_panjang(panjang: f64, lebar: f64) -> f64 {
+  panjang * lebar
+}
+
+fn keliling_persegi_panjang(panjang: f64, lebar: f64) -> f64 {
+  (panjang + lebar) * 2.0
+}
+
+fn buat_salam(nama: String) -> String {
+  format!("Hallo {nama}, Selamat datang di Kalkukator Function")
+}
+
+fn input_string(prompt: &str) -> String {
+  print!("{prompt}");
+  io::stdout().flush().unwrap();
+  let mut i = String::new();
+  io::stdin().read_line(&mut i).unwrap();
+  i.trim().to_string()
+}
+
+fn input_number(prompt: &str) -> u32 {
+  loop {
+    let i = input_string(prompt);
+    match i.trim().parse::<u32>() {
+      Ok(num) => break num,
+      Err(_) => {
+        println!("{i} is not a number");
+      }
+    }
   }
-}
-
-fn luas_segitiga(alas: f64, tinggi: f64) -> f64 {
-  alas * tinggi * 0.5
-}
-
-fn is_lulus(nilai: u32) -> bool {
-  nilai >= 75
-}
-
-fn nilai_huruf(nilai: u32) -> char {
-  if nilai >= 85 {
-    return 'A';
-  } else if nilai >= 70 {
-    return 'B';
-  } else if nilai >= 55 {
-    return 'C';
-  }
-  'D'
 }
 
 #[cfg(test)]
-mod test {
+mod tests {
   use super::*;
 
   #[test]
-  fn test_lulus() {
-    assert!(is_lulus(80));
-    assert!(!is_lulus(50));
-    assert!(is_lulus(100));
-  }
-
-  #[test]
-  fn test_nilai_huruf() {
-    assert_eq!(nilai_huruf(85), 'A');
-    assert_eq!(nilai_huruf(100), 'A');
-    assert_eq!(nilai_huruf(50), 'D');
-    assert_eq!(nilai_huruf(55), 'C');
-    assert_eq!(nilai_huruf(70), 'B');
+  fn test_operation() {
+    assert_eq!(tambah(10.0, 20.0), 30.0);
+    assert_eq!(kali(10.0, 20.0), 200.0);
+    assert_eq!(kurang(20.0, 10.0), 10.0);
+    assert_eq!(bagi(20.0, 10.0), 2.0);
+    assert_eq!(luas_persegi_panjang(20.0, 10.0), 200.0);
+    assert_eq!(keliling_persegi_panjang(20.0, 10.0), 60.0);
   }
 }
