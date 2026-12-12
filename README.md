@@ -2,7 +2,7 @@
 
 Belajar **Rust dari nol**, khusus untuk kamu yang **belum pernah belajar bahasa pemrograman apa pun**. Materinya ditulis dalam bahasa Indonesia, dengan penjelasan pelan-pelan, analogi sehari-hari, contoh kode yang sudah diuji, dan latihan di setiap topik.
 
-Kurikulum utamanya **14 hari**, dari Hello World sampai Smart Pointer. Setelah itu ada lanjutan **menuju REST API sederhana**.
+Kurikulum utamanya **14 hari** (semua materi sudah lengkap), dari Hello World sampai Smart Pointer. Setelah itu ada lanjutan **menuju REST API sederhana**.
 
 ---
 
@@ -40,19 +40,19 @@ Setiap hari ditutup dengan **📝 Rangkuman**, **Cek pemahaman** (kuis dengan ja
 | 4 | [Constant, Scope & String](D04-Scope-String/README.md) | Constant, variable scope, memory management, string | 🟡 Profil Pengguna |
 | 5 | [Control Flow](D05-Control-Flow/README.md) | If, loop, while, for, input dari user | 🟡 FizzBuzz & Segitiga Bintang |
 | 6 | [Function & Ownership](D06-Function-Ownership/README.md) | Function, ownership, ownership di function | 🟡 Kalkulator Function |
-| 7 | References, Borrowing & Slice *(segera)* | References dan borrowing, slice, string slice | 🔴 Boss: Tebak Angka |
+| 7 | [References, Borrowing & Slice](D07-Borrowing-Slice/README.md) | References dan borrowing, slice, string slice | 🔴 Boss: Tebak Angka |
 
 ### Minggu 2: Membangun Program yang Lebih Besar
 
 | Day | Materi | Topik | Challenge |
 |---|---|---|---|
-| 8 | Struct & Enum *(segera)* | Struct, method, enum, pattern matching, type alias | 🟡 Persegi Panjang & Status Pesanan |
-| 9 | Module & Trait *(segera)* | Module, crate, trait | 🟡 Kebun Binatang |
-| 10 | Generic & Option *(segera)* | Generic, overloadable operators, optional values, comparing | 🟡 Titik & Uang |
-| 11 | String & Closure *(segera)* | String manipulation, formatting, closure | 🟡 Pengolah Teks |
-| 12 | Collection & Iterator *(segera)* | Collection, sequences, maps, sets, iterators | 🟡 Statistik Nilai Kelas |
-| 13 | Error, Lifetime & Macro *(segera)* | Error handling, lifetime, attributes, static, macro | 🟡 Parser Perintah |
-| 14 | Smart Pointer *(segera)* | Smart pointer, dereference, cleanup, multiple ownership, interior mutability | 🔴 Boss: Todo CLI |
+| 8 | [Struct & Enum](D08-Struct-Enum/README.md) | Struct, method, enum, pattern matching, type alias | 🟡 Persegi Panjang & Status Pesanan |
+| 9 | [Module & Trait](D09-Module-Trait/README.md) | Module, crate, trait | 🟡 Kebun Binatang |
+| 10 | [Generic & Option](D10-Generic-Option/README.md) | Generic, overloadable operators, optional values, comparing | 🟡 Titik & Uang |
+| 11 | [String & Closure](D11-String-Closure/README.md) | String manipulation, formatting, closure | 🟡 Pengolah Teks |
+| 12 | [Collection & Iterator](D12-Collection-Iterator/README.md) | Collection, sequences, maps, sets, iterators | 🟡 Statistik Nilai Kelas |
+| 13 | [Error, Lifetime & Macro](D13-Error-Lifetime-Macro/README.md) | Error handling, lifetime, attributes, static, macro | 🟡 Parser Perintah |
+| 14 | [Smart Pointer](D14-Smart-Pointer/README.md) | Smart pointer, dereference, cleanup, multiple ownership, interior mutability | 🔴 Boss: Todo CLI |
 
 Tanda 🟢 artinya ringan, 🟡 sedang, dan 🔴 challenge besar di akhir minggu. Rencana lengkapnya, termasuk lanjutan menuju REST API, ada di [ROADMAP.md](ROADMAP.md).
 

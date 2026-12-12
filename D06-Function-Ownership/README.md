@@ -2118,4 +2118,4 @@ Keliling = 20
 
 ⬅️ **Sebelumnya: [Day 05: Control Flow](../D05-Control-Flow/README.md)**
 
-➡️ **Selanjutnya: Day 07: References, Borrowing & Slice** (materi menyusul)
+➡️ **Selanjutnya: [Day 07: References, Borrowing & Slice](../D07-Borrowing-Slice/README.md)**

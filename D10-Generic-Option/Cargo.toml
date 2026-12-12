@@ -1,0 +1,6 @@
+[package]
+name = "d10_generic_option"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
